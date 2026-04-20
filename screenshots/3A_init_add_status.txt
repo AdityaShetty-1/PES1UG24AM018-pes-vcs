@@ -1,0 +1,29 @@
+Initialized empty PES repository in .pes/
+
+Staged changes:
+  staged:     file1.txt
+  staged:     file2.txt
+
+Unstaged changes:
+  (nothing to show)
+
+Untracked files:
+  untracked:  .gitignore
+  untracked:  commit.c
+  untracked:  commit.h
+  untracked:  index.c
+  untracked:  index.h
+  untracked:  Makefile
+  untracked:  object.c
+  untracked:  pes.c
+  untracked:  pes.exe
+  untracked:  pes.h
+  untracked:  README.md
+  untracked:  render_text_png.ps1
+  untracked:  test_objects.c
+  untracked:  test_objects.exe
+  untracked:  test_sequence.sh
+  untracked:  test_tree.c
+  untracked:  test_tree.exe
+  untracked:  tree.c
+  untracked:  tree.h
