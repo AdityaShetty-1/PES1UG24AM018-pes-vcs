@@ -38,6 +38,8 @@ static int compare_index_entries(const void *a, const void *b) {
     return strcmp(((const IndexEntry *)a)->path, ((const IndexEntry *)b)->path);
 }
 
+// Windows rename semantics differ from POSIX, so use a helper that
+// preserves the "replace existing file" behavior expected by the lab.
 static int replace_path(const char *src, const char *dst) {
 #ifdef _WIN32
     return MoveFileExA(src, dst, MOVEFILE_REPLACE_EXISTING) ? 0 : -1;
