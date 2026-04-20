@@ -23,6 +23,7 @@ Text captures used to generate the screenshots are also stored in the same `scre
 
 - `object.c`: implemented object write/read, SHA-256 hashing, sharded storage, deduplication, and integrity verification.
 - `tree.c`: implemented recursive tree construction from staged index entries and deterministic tree serialization flow.
+  Tree entries are sorted before serialization so identical directory contents produce identical hashes even if discovered in a different order.
 - `index.c`: implemented index load/save, sorted atomic writes, and blob staging.
 - `commit.c`: implemented commit creation using staged tree snapshots, parent lookup through `HEAD`, and branch ref updates.
 
