@@ -2,6 +2,7 @@
 pes
 test_objects
 test_tree
+*.exe
 
 # Object files
 *.o
