@@ -25,9 +25,23 @@
 #include <unistd.h>
 #include <fcntl.h>
 
+#ifdef _WIN32
+#include <io.h>
+#include <windows.h>
+#define fsync _commit
+#endif
+
 // Forward declarations (implemented in object.c)
 int object_write(ObjectType type, const void *data, size_t len, ObjectID *id_out);
 int object_read(const ObjectID *id, ObjectType *type_out, void **data_out, size_t *len_out);
+
+static int replace_path(const char *src, const char *dst) {
+#ifdef _WIN32
+    return MoveFileExA(src, dst, MOVEFILE_REPLACE_EXISTING) ? 0 : -1;
+#else
+    return rename(src, dst);
+#endif
+}
 
 // ─── PROVIDED ────────────────────────────────────────────────────────────────
 
@@ -176,7 +190,7 @@ int head_update(const ObjectID *new_commit) {
     fsync(fileno(f));
     fclose(f);
     
-    return rename(tmp_path, target_path);
+    return replace_path(tmp_path, target_path);
 }
 
 // ─── TODO: Implement these ───────────────────────────────────────────────────
@@ -194,8 +208,29 @@ int head_update(const ObjectID *new_commit) {
 //
 // Returns 0 on success, -1 on error.
 int commit_create(const char *message, ObjectID *commit_id_out) {
-    // TODO: Implement commit creation
-    // (See Lab Appendix for logical steps)
-    (void)message; (void)commit_id_out;
-    return -1;
+    Commit commit = {0};
+    if (tree_from_index(&commit.tree) != 0) return -1;
+
+    if (head_read(&commit.parent) == 0) {
+        commit.has_parent = 1;
+    } else {
+        commit.has_parent = 0;
+    }
+
+    snprintf(commit.author, sizeof(commit.author), "%s", pes_author());
+    commit.timestamp = (uint64_t)time(NULL);
+    snprintf(commit.message, sizeof(commit.message), "%s", message);
+
+    void *raw = NULL;
+    size_t raw_len = 0;
+    if (commit_serialize(&commit, &raw, &raw_len) != 0) return -1;
+
+    ObjectID commit_id;
+    int rc = object_write(OBJ_COMMIT, raw, raw_len, &commit_id);
+    free(raw);
+    if (rc != 0) return -1;
+
+    if (head_update(&commit_id) != 0) return -1;
+    *commit_id_out = commit_id;
+    return 0;
 }
