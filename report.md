@@ -86,3 +86,4 @@ Real Git avoids this with extra safety mechanisms such as lock files, temporary 
 ## Notes
 
 - The assignment targets Ubuntu 22.04. This report was prepared from a Windows workstation, so the saved screenshot images were generated from captured terminal output logs in `screenshots/` to preserve each required command/result pair consistently.
+- All required screenshot targets from Phases 1 through 4, along with the final integration capture, are present in the repository under `screenshots/`.
