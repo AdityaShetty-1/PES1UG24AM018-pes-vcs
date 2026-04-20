@@ -1,0 +1,13 @@
+Tree object: .pes/objects/08/0998271ff3123d150173ec70c209c5379b46352270b7d1dc80e7dd451bcd19
+
+
+
+           Path: C:\Users\Aditya Shetty\Documents\Codex\PES1UG24AM018-pes-vcs\.pes\objects\08\0998271ff3123d150173ec70c
+209c5379b46352270b7d1dc80e7dd451bcd19
+
+           00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+
+00000000   74 72 65 65 20 34 32 00 34 30 30 30 30 20 73 72  tree 42.40000 sr
+00000010   63 00 66 05 5D F1 1A D5 AC 07 8C D4 25 EA DB 08  c.f.]Ò.’¨.?‘%Í€.
+00000020   2E A3 6C 7A 79 67 D4 8A ED EF B1 71 9D A2 75 AA  .£lzyg‘?ÌÔ±qù¢u™
+00000030   9A ED                                            ?Ì
