@@ -25,6 +25,7 @@ Text captures used to generate the screenshots are also stored in the same `scre
 - `tree.c`: implemented recursive tree construction from staged index entries and deterministic tree serialization flow.
   Tree entries are sorted before serialization so identical directory contents produce identical hashes even if discovered in a different order.
 - `index.c`: implemented index load/save, sorted atomic writes, and blob staging.
+  The index is persisted in a simple text format, sorted by path, and flushed before replacement so staged state survives process exits cleanly.
 - `commit.c`: implemented commit creation using staged tree snapshots, parent lookup through `HEAD`, and branch ref updates.
 
 ## Analysis Answers
